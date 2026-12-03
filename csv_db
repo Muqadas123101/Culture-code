@@ -1,0 +1,97 @@
+import csv
+import os
+import time
+from datetime import datetime
+
+# Data folder = backend/csv_data (absolute path, so it does NOT depend on where you run the server)
+# Files are .txt so Windows opens them in VS Code/Notepad, not Excel. Change to '.csv' if you want.
+EXT = '.txt'
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'csv_data')
+os.makedirs(DATA_DIR, exist_ok=True)
+
+FAV_FILE = os.path.join(DATA_DIR, 'favorites' + EXT)
+TRIVIA_FILE = os.path.join(DATA_DIR, 'trivia' + EXT)
+ITINERARY_FILE = os.path.join(DATA_DIR, 'itinerary' + EXT)
+CONTACT_FILE = os.path.join(DATA_DIR, 'contact' + EXT)
+MOOD_FILE = os.path.join(DATA_DIR, 'mood_history' + EXT)
+COMPARE_FILE = os.path.join(DATA_DIR, 'compare_history' + EXT)
+
+
+def now():
+    return datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def retry(fn):
+    # if the file is open in another program (Excel), wait a little and try again
+    for _ in range(20):
+        try:
+            return fn()
+        except PermissionError:
+            time.sleep(0.25)
+    raise PermissionError('File is open in another program. Close it and try again.')
+
+
+def append_row(path, header, row):
+    def go():
+        file_exists = os.path.exists(path) and os.path.getsize(path) > 0
+        with open(path, mode='a', newline='', encoding='utf-8') as file:
+            writer = csv.writer(file)
+            if not file_exists:
+                writer.writerow(header)
+            writer.writerow(row)
+    retry(go)
+
+
+def get_favs(user_id):
+    favorites = []
+    if os.path.exists(FAV_FILE):
+        with open(FAV_FILE, mode='r', newline='', encoding='utf-8') as file:
+            reader = csv.reader(file)
+            for row in reader:
+                if row and row[0] == str(user_id) and row[1] != 'country_id':
+                    favorites.append(row[1])
+    return favorites
+
+
+def add_fav(user_id, country_id):
+    if str(country_id) in get_favs(user_id):
+        return
+    append_row(FAV_FILE, ['user_id', 'country_id', 'date'], [user_id, country_id, now()])
+
+
+def remove_fav(user_id, country_id):
+    if not os.path.exists(FAV_FILE):
+        return
+
+    def go():
+        with open(FAV_FILE, mode='r', newline='', encoding='utf-8') as file:
+            rows = list(csv.reader(file))
+        rows = [r for r in rows if not (r and r[0] == str(user_id) and len(r) > 1 and r[1] == str(country_id))]
+        tmp = FAV_FILE + '.tmp'
+        with open(tmp, mode='w', newline='', encoding='utf-8') as file:
+            csv.writer(file).writerows(rows)
+        os.replace(tmp, FAV_FILE)
+    retry(go)
+
+
+def save_score(user_id, score):
+    append_row(TRIVIA_FILE, ['user_id', 'score', 'date'], [user_id, score, now()])
+
+
+def save_itinerary(user_id, itinerary_data):
+    saved_on = now()
+    for i, item in enumerate(itinerary_data, start=1):
+        append_row(ITINERARY_FILE, ['user_id', 'day', 'country', 'activity', 'saved_on'],
+                   [user_id, i, item.get('c', ''), item.get('a', ''), saved_on])
+
+
+def save_message(name, email, subject, message):
+    append_row(CONTACT_FILE, ['name', 'email', 'subject', 'message', 'date'], [name, email, subject, message, now()])
+
+
+def save_mood(user_id, mood, country):
+    append_row(MOOD_FILE, ['user_id', 'mood', 'country', 'date'], [user_id, mood, country, now()])
+
+
+def save_compare(user_id, country_a, country_b):
+    append_row(COMPARE_FILE, ['user_id', 'country_a', 'country_b', 'date'], [user_id, country_a, country_b, now()])
