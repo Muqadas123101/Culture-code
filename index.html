@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CULTURE CODE — Explore world cultures through 3D galleries, authentic food, festivals, phrasebooks and an audio translator.">
+<title>CULTURE CODE — Explore World Cultures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor-dot" id="curDot"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<div class="loader" id="loader">
+  <div>
+    <div class="loader-logo">CULTURE CODE</div>
+    <div class="loader-line"></div>
+  </div>
+</div>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="navbar" id="navbar">
+  <a href="#home" class="nav-logo" aria-label="Culture Code home">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFF3C9"/>
+          <stop offset=".5" stop-color="#E8C468"/>
+          <stop offset="1" stop-color="#B98B2E"/>
+        </linearGradient>
+        <linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1a2547"/>
+          <stop offset="1" stop-color="#0b1020"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#lgBg)" stroke="url(#lg)" stroke-width="1.8"/>
+      <circle cx="32" cy="32" r="21" fill="none" stroke="url(#lg)" stroke-width=".9" opacity=".4"/>
+      <ellipse cx="32" cy="32" rx="9" ry="21" fill="none" stroke="url(#lg)" stroke-width=".9" opacity=".4"/>
+      <path d="M10.5 32h43" stroke="url(#lg)" stroke-width=".9" opacity=".4"/>
+      <path d="M43.5 20.5A16.5 16.5 0 1 0 43.5 43.5" fill="none" stroke="url(#lg)" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M32 24.5l3.2 7.5-3.2 7.5-3.2-7.5z" fill="#FFF3C9"/>
+      <circle cx="46.5" cy="32" r="2.6" fill="url(#lg)"/>
+    </svg>
+    <span class="logo-text"><strong><b class="lt-a">CULTURE</b><b class="lt-b">CODE</b></strong><small>World Heritage</small></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#gallery3d">3D Gallery</a></li>
+    <li><a href="#translator">Translator</a></li>
+    <li><a href="#trivia">Trivia</a></li>
+    <li><a href="#mood">Mood</a></li>
+    <li><a href="#itinerary">Itinerary</a></li>
+    <li><a href="#compare">Compare</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="icon-btn" id="favDrawerBtn" aria-label="Saved cultures"><i class="fas fa-heart"></i><span class="fav-badge" id="favBadge">0</span></button>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ================= HERO (NATURAL LOOK) ================= -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <h1>Explore the World’s<br><em class="grad-text">Living Heritage.</em></h1>
+      <p class="hero-subtitle">Step into timeless traditions, authentic flavours and unforgettable stories from cultures across the globe.</p>
+      <div class="hero-cta">
+        <a href="#explore" class="btn btn-gold"><i class="fas fa-compass"></i> Start Exploring</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<!-- ================= ABOUT ================= -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <figure class="about-img-main shot">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80" alt="Taj Mahal, India" data-label="Taj Mahal · India" loading="lazy">
+      </figure>
+      <figure class="about-img-secondary shot">
+        <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=700&q=80" alt="Moroccan architecture" data-label="Moroccan Architecture" loading="lazy">
+      </figure>
+      <div class="about-badge"><b>Since 2026</b>Curated heritage</div>
+    </div>
+    <div class="about-content reveal">
+      <span class="section-tag">About Culture Code</span>
+      <h2>Preserving Heritage,<br><em>Celebrating Humanity</em></h2>
+      <div class="divider" style="margin:1.4rem 0"></div>
+      <p class="about-text">Culture Code is a premium digital platform that celebrates the world's cultural heritage through immersive photography, authentic narratives and intelligent tools.</p>
+      <p class="about-text">Every country has its own detailed profile — history, food, fashion, festivals, landmarks, language, etiquette and fun facts — each in its own section with dedicated headings.</p>
+      <p class="about-signature">— The Culture Code Team</p>
+      <p class="about-role">Curators of World Heritage</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band">
+  <div class="stats-grid" id="statsGrid">
+    <div><div class="stat-num" data-target="8">0</div><div class="stat-label">Cultures Explored</div></div>
+    <div><div class="stat-num" data-target="120">0</div><div class="stat-label">Curated Images</div></div>
+    <div><div class="stat-num" data-target="32">0</div><div class="stat-label">Local Phrases</div></div>
+    <div><div class="stat-num" data-target="24">0</div><div class="stat-label">Festivals Documented</div></div>
+  </div>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section class="section explore" id="explore">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Discover the World</span>
+      <h2>Explore <em>Eight</em> Extraordinary Cultures</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Click on any country — its full profile opens with 8 separate sections, headings and images.</p>
+    </div>
+    <div class="explore-controls reveal">
+      <div class="filter-group" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Asia">Asia</button>
+        <button class="filter-btn" data-filter="Europe">Europe</button>
+        <button class="filter-btn" data-filter="Africa & Middle East">Africa &amp; Middle East</button>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search a culture, food, festival..." aria-label="Search cultures">
+        <kbd>/</kbd>
+      </div>
+    </div>
+    <div id="countriesGrid" class="explore-grid"></div>
+  </div>
+</section>
+
+<!-- ================= 3D GALLERY ================= -->
+<section class="section" id="gallery3d">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Dimensions of Culture</span>
+      <h2>The <em>3D</em> Photo Gallery</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Use arrows, dots or swipe — click any card for a full-screen view.</p>
+    </div>
+    <div class="gallery3d reveal">
+      <button class="g3-arrow g3-prev" id="g3Prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <div class="g3-stage" id="g3Stage"></div>
+      <button class="g3-arrow g3-next" id="g3Next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="g3-dots" id="g3Dots"></div>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section class="section map-section" id="map">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Interactive Atlas</span>
+      <h2>The <em>Traveler's</em> Map</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Tap any golden pin to journey into that culture's story.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <svg class="map-svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#c9a961" opacity=".18"/></pattern></defs>
+        <rect width="1000" height="520" fill="url(#dots)"/>
+        <g fill="#e8dcc8" stroke="#c9a961" stroke-width="1.4" opacity=".8">
+          <path d="M120,150 q40,-40 90,-20 q30,10 20,50 q-10,40 -50,60 q-50,20 -80,-10 q-20,-50 0,-80z"/>
+          <path d="M180,300 q30,-20 50,10 q20,50 -10,110 q-20,40 -40,10 q-20,-80 0,-130z"/>
+          <path d="M470,150 q50,-30 90,0 q20,30 -10,60 q-50,30 -90,10 q-20,-40 10,-70z"/>
+          <path d="M500,230 q50,-20 80,20 q20,60 -20,140 q-30,50 -60,10 q-30,-90 0,-170z"/>
+          <path d="M560,140 q90,-40 180,-10 q60,30 40,90 q-40,60 -120,60 q-90,10 -120,-50 q-20,-60 20,-90z"/>
+          <path d="M820,300 q40,-20 70,10 q20,40 -10,70 q-40,20 -70,-10 q-10,-40 10,-70z"/>
+        </g>
+      </svg>
+      <div class="map-pins" id="mapPins"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALENDAR ================= -->
+<section class="section calendar" id="calendar">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Upcoming Celebrations</span>
+      <h2>Cultural <em>Calendar</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Live countdown included — see when the next festival arrives at a glance.</p>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCES ================= -->
+<section class="section experiences" id="experiences">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Immersive Journeys</span>
+      <h2>Cultural <em>Experiences</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Pick an experience — it takes you straight to that country's section.</p>
+    </div>
+    <div class="exp-grid" id="expGrid"></div>
+  </div>
+</section>
+
+<!-- ================= TRANSLATOR ================= -->
+<section class="section translator" id="translator">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Speak the World</span>
+      <h2>Audio <em>Language Translator</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Type anything, translate it and listen in the native accent.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="lang-row">
+        <select id="transSource" class="field" aria-label="From language"></select>
+        <button class="swap-btn" id="swapLang" aria-label="Swap languages"><i class="fas fa-right-left"></i></button>
+        <select id="transTarget" class="field" aria-label="To language"></select>
+      </div>
+      <textarea id="transInput" class="field" placeholder="Type here… e.g. Hello, how are you?"></textarea>
+      <div class="quick-words" id="quickWords"></div>
+      <div class="trans-actions">
+        <button class="btn btn-gold" id="transBtn" style="flex:1"><i class="fas fa-language"></i> Translate</button>
+        <button class="btn btn-ghost" id="speakInput"><i class="fas fa-volume-up"></i> Speak input</button>
+      </div>
+      <div class="trans-out">
+        <div class="txt" id="transText">Translation will appear here…</div>
+        <div class="out-tools">
+          <button class="icon-btn" id="speakBtn" title="Listen"><i class="fas fa-volume-up"></i></button>
+          <button class="icon-btn" id="copyBtn" title="Copy"><i class="fas fa-copy"></i></button>
+        </div>
+      </div>
+      <div class="audio-settings">
+        <div><label for="voiceSelect">Accent / Voice</label><select id="voiceSelect" class="field"></select></div>
+        <div><label for="rateRange">Speed · <span id="rateVal">0.95</span></label><input type="range" id="rateRange" class="field" min=".5" max="1.4" step=".05" value=".95"></div>
+      </div>
+      <p class="note">Translation uses the internet (MyMemory API). Audio uses your browser's voices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHRASEBOOK ================= -->
+<section class="section" id="phrasebook">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Phrasebook</span>
+      <h2>One Word, <em>Eight Languages</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Tap the speaker to hear the pronunciation in every language.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="translator-word" id="transWord">Hello</div>
+      <div class="translator-grid" id="transGrid"></div>
+      <div class="translator-nav" id="transNav"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRIVIA ================= -->
+<section class="section trivia" id="trivia">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Test Your Knowledge</span>
+      <h2>Cultural <em>Trivia Challenge</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">10 random questions — you can also press 1-4 on your keyboard to answer.</p>
+    </div>
+    <div class="panel reveal" style="max-width:760px">
+      <div class="trivia-counter" id="triviaCounter">Question 1 of 10</div>
+      <div class="trivia-bar"><i id="triviaBar"></i></div>
+      <div class="trivia-q" id="triviaQ">Loading…</div>
+      <div class="trivia-opts" id="triviaOpts"></div>
+      <div class="trivia-score">
+        <div>Score: <span class="trivia-score-num" id="triviaScore">0</span></div>
+        <button class="trivia-next" id="triviaNext">Next Question →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOOD ================= -->
+<section class="section mood" id="mood">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Find Your Match</span>
+      <h2>What Culture Matches Your <em>Mood?</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="panel reveal" style="max-width:780px">
+      <div class="mood-question">How are you feeling today?</div>
+      <div class="mood-options" id="moodOpts">
+        <div class="mood-opt" data-mood="peaceful" role="button" tabindex="0">🧘 Peaceful</div>
+        <div class="mood-opt" data-mood="adventurous" role="button" tabindex="0">🏔️ Adventurous</div>
+        <div class="mood-opt" data-mood="romantic" role="button" tabindex="0">💕 Romantic</div>
+        <div class="mood-opt" data-mood="festive" role="button" tabindex="0">🎉 Festive</div>
+        <div class="mood-opt" data-mood="curious" role="button" tabindex="0">📚 Curious</div>
+        <div class="mood-opt" data-mood="hungry" role="button" tabindex="0">🍽️ Hungry</div>
+      </div>
+      <div class="mood-result" id="moodResult">
+        <h3 id="moodCountry"></h3>
+        <p id="moodDesc"></p>
+        <button class="mini-btn" id="moodExplore" style="margin-top:1.2rem"><i class="fas fa-compass"></i> Explore This Culture</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ITINERARY ================= -->
+<section class="section itinerary" id="itinerary">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Plan Your Journey</span>
+      <h2>Cultural <em>Itinerary Builder</em></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Add days, pick a country and activity — your trip saves in the browser.</p>
+    </div>
+    <div class="panel reveal">
+      <div class="itinerary-days" id="itinDays"></div>
+      <div class="itinerary-actions">
+        <button id="itinAdd"><i class="fas fa-plus"></i> Add Day</button>
+        <button id="itinSave"><i class="fas fa-save"></i> Save Trip</button>
+        <button id="itinShare"><i class="fas fa-share-alt"></i> Share</button>
+        <button id="itinClear"><i class="fas fa-trash"></i> Clear</button>
+      </div>
+      <div class="itin-summary" id="itinSummary"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORD OF THE DAY ================= -->
+<section class="wod">
+  <div class="container reveal">
+    <div class="wod-label">✦ Cultural Word of the Day ✦</div>
+    <div class="wod-word" id="wodWord"></div>
+    <div class="wod-pron" id="wodPron"></div>
+    <div class="wod-meaning" id="wodMeaning"></div>
+    <div class="wod-example" id="wodExample"></div>
+    <div class="wod-lang" id="wodLang"></div>
+    <button class="mini-btn" id="wodSpeak" style="margin-top:1.2rem"><i class="fas fa-volume-up"></i> Pronounce</button>
+  </div>
+</section>
+
+<!-- ================= WISDOM ================= -->
+<section class="wisdom">
+  <div class="wisdom-inner container reveal">
+    <i class="fas fa-quote-left wisdom-icon"></i>
+    <p class="wisdom-text" id="wisdomText"></p>
+    <p class="wisdom-author" id="wisdomAuthor"></p>
+    <div class="wisdom-dots" id="wisdomDots"></div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="section compare" id="compare">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Side by Side</span>
+      <h2>Compare <em>Two Cultures</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="panel reveal" style="max-width:760px">
+      <div class="compare-selects">
+        <select id="cmpA" class="field" aria-label="First culture"></select>
+        <span class="compare-vs">vs</span>
+        <select id="cmpB" class="field" aria-label="Second culture"></select>
+      </div>
+      <button class="compare-btn" id="cmpBtn"><i class="fas fa-balance-scale"></i>&nbsp; Compare Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-logo">CULTURE<span>.</span>CODE</div>
+    <p class="footer-tagline">Celebrating the beauty of world cultures, one story at a time.</p>
+    <div class="footer-links">
+      <a href="#explore">Explore</a>
+      <a href="#gallery3d">3D Gallery</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#translator">Translator</a>
+      <a href="#phrasebook">Phrasebook</a>
+      <a href="#itinerary">Itinerary</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-bottom">© <span id="yearNow">2026</span> CULTURE CODE. All Rights Reserved. Crafted with passion for heritage.</p>
+  </div>
+</footer>
+
+<!-- ================= OVERLAYS ================= -->
+<div class="overlay-modal" id="countryModal" role="dialog" aria-modal="true">
+  <button class="modal-close" id="modalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<div class="overlay-modal" id="compareModal" role="dialog" aria-modal="true">
+  <button class="modal-close" id="cmpClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  <div class="compare-grid" id="compareGrid"></div>
+</div>
+
+<div class="overlay-modal" id="helpModal" role="dialog" aria-modal="true">
+  <div class="help-card">
+    <span class="section-tag">Welcome 👋</span>
+    <h2 style="font-size:1.7rem">How to explore Culture Code</h2>
+    <div class="help-step"><b>1</b><div><h4>Pick a country</h4><span>Click any card in Explore — 8 detailed sections open up.</span></div></div>
+    <div class="help-step"><b>2</b><div><h4>Navigate with tabs</h4><span>History, Food, Fashion, Festivals, Landmarks, Language, Etiquette, Facts.</span></div></div>
+    <div class="help-step"><b>3</b><div><h4>Listen &amp; save</h4><span>Tap 🔊 to hear phrases, ❤️ to save to favourites.</span></div></div>
+    <div class="help-step"><b>4</b><div><h4>Shortcuts</h4><span><kbd>/</kbd> search · <kbd>Esc</kbd> close · <kbd>1-4</kbd> trivia answers</span></div></div>
+    <button class="btn btn-gold" id="helpClose" style="width:100%;margin-top:1rem">Let's explore</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="fav-drawer" id="favDrawer" aria-label="Saved cultures">
+  <div class="fav-drawer-head">
+    <h3><i class="fas fa-heart"></i> Saved Cultures</h3>
+    <button class="icon-btn" id="favClose" aria-label="Close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="fav-drawer-body" id="favBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-circle-check" style="color:var(--gold)"></i><span id="toastMsg"></span></div>
+<button class="help-btn" id="helpBtn" aria-label="Help"><i class="fas fa-question"></i></button>
+<button class="audio-btn" id="audioBtn" aria-label="Read this page aloud" title="Read page aloud"><i class="fas fa-volume-up"></i></button>
+<a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+<script src="script.js"></script>
+</body>
+</html>
